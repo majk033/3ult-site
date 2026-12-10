@@ -16,9 +16,9 @@
     <meta name="theme-color" content="#000000" id="theme-color-meta">
     
     <title>WAIT FOR IT...</title>
-    <meta name="description" content="Vessel 3 is available now! Check the vessel and be part of iT - 3ULT.">
+    <meta name="description" content="Christmas sale is now live! Check the vessel and be part of iT - 3ULT.">
     
-    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
     
     <style>
         /* --- ZMIENNE RESPONSYWNE --- */
@@ -97,39 +97,6 @@
             100% { transform: scale(0.9) translateY(0); opacity: 0; } 
         }
 
-        /* --- MRUGAJĄCY PLAKAT BLACK WEEK (IG POST 2.PNG) --- */
-        .bw-flash-poster {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: min(470px, 44vw);
-            max-height: 76vh;
-            object-fit: contain;
-            z-index: 2;
-            pointer-events: none;
-            mix-blend-mode: multiply;
-            opacity: 0;
-            display: none;
-            user-select: none;
-            -webkit-user-select: none;
-            transition: filter 0.65s ease;
-        }
-
-        body.bw-countdown-active .bw-flash-poster {
-            display: block;
-            animation: bwPosterBlink 6.5s infinite ease-in-out;
-        }
-
-        @keyframes bwPosterBlink {
-            0%, 68%   { opacity: 0; transform: translate(-50%, -50%) scale(0.985); filter: blur(1px); }
-            70%       { opacity: 0.30; transform: translate(-50%, -50%) scale(1); filter: blur(0px) drop-shadow(0 0 12px rgba(153, 0, 0, 0.25)); }
-            72.5%     { opacity: 0.04; transform: translate(-50%, -50%) scale(0.995); }
-            74.5%     { opacity: 0.34; transform: translate(-50%, -50%) scale(1.005); filter: blur(0px) drop-shadow(0 0 14px rgba(153, 0, 0, 0.3)); }
-            82%       { opacity: 0.22; transform: translate(-50%, -50%) scale(1); }
-            88%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.99); filter: blur(1px); }
-        }
-
         /* --- LOGO GŁÓWNE --- */
         .main-logo-large {
             position: absolute;
@@ -168,172 +135,135 @@
             justify-content: center;
             text-align: center;
             padding: 0 16px;
+            transform: translateY(-6px);
         }
 
         .gothic-text { font-family: 'Pirata One', cursive; font-weight: 400; }
-        
-        .dev-phase-note {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 10px;
-            letter-spacing: 2px;
-            margin-bottom: 3vh;
-            text-transform: lowercase;
-            visibility: hidden; 
-            opacity: 0;
-            pointer-events: none;
-        }
 
         .coming-soon-container {
-            color: #990000; font-size: 38px; letter-spacing: 2px; text-transform: lowercase; 
-            display: flex; justify-content: center; flex-wrap: wrap; text-align: center; gap: 10px; margin-bottom: 1vh;
+            color: #990000; 
+            font-size: 40px; 
+            letter-spacing: 2px; 
+            text-transform: lowercase;
+            display: flex; 
+            justify-content: center; 
+            flex-wrap: wrap; 
+            text-align: center; 
+            gap: 10px; 
+            margin-bottom: 6px;
             white-space: normal;
             text-shadow: 0 0 14px rgba(250, 240, 230, 0.95);
         }
 
         .part-of-it {
-            color: #000000; font-size: 28px; letter-spacing: 1.5px; text-transform: lowercase;
-            text-align: center; margin-bottom: 14px; 
+            color: #000000; 
+            font-size: 28px; 
+            letter-spacing: 1.5px; 
+            text-transform: lowercase;
+            text-align: center; 
+            margin-bottom: 22px; 
             white-space: nowrap; 
         }
 
-        .countdown {
-            display: flex; justify-content: center; gap: 20px; color: #000000; min-height: 60px; 
-            transition: opacity 0.4s ease;
-        }
-
-        .countdown div {
-            display: flex; flex-direction: column; align-items: center; width: 65px; 
-        }
-
-        .countdown-number {
-            font-family: 'UnifrakturCook', cursive; font-weight: 700; font-size: 36px;
-            font-variant-numeric: tabular-nums; 
-        }
-
-        .countdown-label {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 10px;
-            letter-spacing: 2px; text-transform: uppercase; color: #666; margin-top: 5px;
-        }
-
-        /* --- SEKCJA KUPONÓW BLACK WEEK (PO ZAKOŃCZENIU ODLICZANIA) --- */
-        .bw-coupons-wrapper {
-            display: none;
+        /* --- ŚWIĄTECZNY MODUŁ KODU RABATOWEGO XMAS20 --- */
+        .promo-showcase {
+            display: flex;
             flex-direction: column;
             align-items: center;
-            width: min(460px, 90vw);
-            margin-top: 6px;
-            animation: couponsFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            gap: 9px;
+            animation: promoAppear 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        @keyframes couponsFadeIn {
+        @keyframes promoAppear {
             from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
             to   { opacity: 1; transform: translateY(0); filter: blur(0); }
         }
 
-        .bw-date-tag {
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            color: #555;
-            margin-bottom: 14px;
-        }
-
-        .bw-coupons-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            width: 100%;
-        }
-
-        .bw-coupon-card {
-            display: flex;
+        .promo-pill {
+            position: relative;
+            display: inline-flex;
             align-items: center;
-            justify-content: space-between;
-            padding: 11px 16px;
-            border: 1px solid rgba(0, 0, 0, 0.22);
+            gap: 14px;
+            padding: 10px 22px;
             background: rgba(250, 240, 230, 0.72);
+            border: 1px solid rgba(0, 0, 0, 0.25);
             backdrop-filter: blur(4px);
             -webkit-backdrop-filter: blur(4px);
-            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
         }
 
-        .bw-coupon-card:hover {
+        .promo-pill:hover {
             border-color: #990000;
-            box-shadow: 0 0 14px rgba(153, 0, 0, 0.14);
+            background: rgba(250, 240, 230, 0.92);
+            box-shadow: 0 0 18px rgba(153, 0, 0, 0.16);
+            transform: translateY(-1px);
         }
 
-        .bw-item-info {
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-            text-align: left;
+        .promo-pill:active {
+            transform: scale(0.97);
         }
 
-        .bw-item-name {
-            font-size: 12px;
+        .promo-pill.copied {
+            border-color: #990000;
+            background: rgba(153, 0, 0, 0.06);
+            box-shadow: 0 0 22px rgba(153, 0, 0, 0.24);
+        }
+
+        .promo-code-text {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 16px;
             font-weight: 800;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
+            letter-spacing: 4px;
             color: #000000;
+            padding-left: 4px;
+            transition: color 0.3s ease;
         }
 
-        .bw-item-discount {
-            font-size: 14px;
-            font-weight: 900;
-            letter-spacing: 1px;
+        .promo-pill:hover .promo-code-text,
+        .promo-pill.copied .promo-code-text {
             color: #990000;
         }
 
-        .bw-code-action {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 2px;
+        .promo-divider {
+            width: 1px;
+            height: 16px;
+            background-color: rgba(0, 0, 0, 0.2);
         }
 
-        .bw-code-btn {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 12px;
+        .promo-badge {
+            font-size: 11px;
             font-weight: 800;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             color: #faf0e6;
-            background-color: #000000;
-            border: 1px solid #000000;
-            padding: 5px 10px;
-            cursor: pointer;
-            transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .bw-code-btn:hover {
             background-color: #990000;
-            border-color: #990000;
+            padding: 3px 7px;
+            line-height: 1.2;
         }
 
-        .bw-code-btn:active {
-            transform: scale(0.96);
-        }
-
-        .bw-copy-hint {
-            font-size: 9px;
-            letter-spacing: 1.2px;
+        .promo-hint {
+            font-size: 9.5px;
+            letter-spacing: 2px;
             text-transform: lowercase;
-            color: #777;
-            transition: color 0.25s ease;
+            color: #777777;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
         }
 
-        .bw-copy-hint.copied {
+        .promo-hint.copied {
             color: #990000;
             font-weight: 700;
+            text-shadow: 0 0 8px rgba(153, 0, 0, 0.25);
         }
 
-        .bw-limit-note {
-            margin-top: 12px;
+        .shipping-note {
+            margin-top: 8px;
             font-size: 10px;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.6px;
             text-transform: lowercase;
-            color: #666;
+            color: #888888;
+            line-height: 1.4;
         }
 
         /* --- KONTENER CTA Z TRZEMA KROPKAMI --- */
@@ -368,54 +298,11 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        .cta-link:not(.cta-locked):hover,
-        .cta-link:not(.cta-locked).touch-active {
+        .cta-link:hover,
+        .cta-link.touch-active {
             color: #990000;
             text-shadow: 0 0 10px rgba(153, 0, 0, 0.45);
             transform: scale(1.03);
-        }
-
-        /* STAN ZABLOKOWANY PODCZAS ODLICZANIA DO BLACK WEEK */
-        .cta-link.cta-locked {
-            opacity: 0.35;
-            color: #555555;
-            cursor: not-allowed;
-            text-decoration: line-through;
-            text-decoration-color: rgba(153, 0, 0, 0.55);
-        }
-
-        .cta-link.cta-locked.shake {
-            animation: lockedShake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-            color: #990000;
-            opacity: 0.65;
-        }
-
-        @keyframes lockedShake {
-            10%, 90% { transform: translateX(-2px); }
-            20%, 80% { transform: translateX(3px); }
-            30%, 50%, 70% { transform: translateX(-4px); }
-            40%, 60% { transform: translateX(4px); }
-        }
-
-        .cta-lock-status {
-            position: absolute;
-            bottom: 11.5vh;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 10px;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: lowercase;
-            color: #990000;
-            opacity: 0;
-            pointer-events: none;
-            white-space: nowrap;
-            z-index: 10;
-            transition: opacity 0.35s ease;
-        }
-
-        .cta-lock-status.visible {
-            opacity: 0.85;
         }
 
         .cta-separator {
@@ -463,7 +350,7 @@
             text-shadow: 0 0 8px rgba(153, 0, 0, 0.4);
         }
 
-        /* --- SMOOTH ANIMACJA PRZEJŚCIA PO KLIKNIĘCIU (W STYLU STRONY BEANIE) --- */
+        /* --- SMOOTH ANIMACJA PRZEJŚCIA PO KLIKNIĘCIU --- */
         body.is-leaving .content-wrapper {
             opacity: 0;
             transform: scale(1.06);
@@ -492,8 +379,6 @@
         }
 
         body.is-leaving .paint-drips-container,
-        body.is-leaving .bw-flash-poster,
-        body.is-leaving .cta-lock-status,
         body.is-leaving .footer,
         body.is-leaving .subtle-link {
             opacity: 0 !important;
@@ -580,42 +465,33 @@
             }
 
             .main-logo-large { top: 4vh; width: 78vw; max-width: 260px; }
-            .bw-flash-poster { width: 84vw; max-height: 60vh; }
-            .coming-soon-container { font-size: clamp(26px, 7.5vw, 34px); letter-spacing: 1.2px; gap: 8px; }
-            .part-of-it { font-size: clamp(20px, 5.5vw, 25px); letter-spacing: 1px; margin-bottom: 10px; }
-            .countdown { gap: 12px; }
-            .countdown div { width: 55px; }
-            .countdown-number { font-size: 30px; }
+            .coming-soon-container { font-size: clamp(26px, 7.2vw, 35px); letter-spacing: 1.2px; gap: 8px; }
+            .part-of-it { font-size: clamp(20px, 5.5vw, 25px); letter-spacing: 1px; margin-bottom: 18px; }
             .footer { display: none; }
 
-            .bw-coupon-card {
-                padding: 9px 12px;
+            .promo-pill {
+                padding: 9px 18px;
+                gap: 11px;
             }
-            .bw-item-info {
-                flex-direction: column;
-                gap: 2px;
+            .promo-code-text {
+                font-size: 14px;
+                letter-spacing: 3px;
+                padding-left: 3px;
             }
-            .bw-item-name {
-                font-size: 11px;
-                letter-spacing: 1.4px;
+            .promo-badge {
+                font-size: 10px;
+                padding: 2px 6px;
             }
-            .bw-item-discount {
-                font-size: 13px;
-            }
-            .bw-code-btn {
-                font-size: 11px;
-                padding: 4px 8px;
+            .shipping-note {
+                font-size: 9px;
+                letter-spacing: 1.2px;
+                max-width: 84vw;
             }
             
             .cta-container {
                 bottom: 12vh;
                 gap: clamp(8px, 2.8vw, 14px);
                 width: 94vw;
-            }
-
-            .cta-lock-status {
-                bottom: 8.5vh;
-                font-size: 9px;
             }
 
             .cta-link {
@@ -648,52 +524,30 @@
     <div class="cream-bg"></div>
     <div class="paint-drips-container" id="paint-drips-container"></div>
 
-    <!-- MRUGAJĄCY PLAKAT BLACK WEEK W TLE -->
-    <img src="ig post 2.png" alt="3ULT Black Week Huge Sale" class="bw-flash-poster" id="bw-flash-poster">
-
     <img src="logo1.png" alt="3ULT LOGO" class="main-logo-large">
 
     <div class="content-wrapper">
         <div id="content-to-center">
-            <div class="dev-phase-note">* website in development</div>
             <div class="coming-soon-container gothic-text" id="main-heading">
-                <span>black week</span>
-                <span>is coming...</span>
+                <span>christmas sale is now live</span>
             </div>
             <div class="part-of-it gothic-text" id="sub-heading">be part of it.</div>
-            <div class="countdown" id="countdown"></div>
 
-            <!-- KUPONY BLACK WEEK (WIDOCZNE OD 27 DO 30 LISTOPADA) -->
-            <div class="bw-coupons-wrapper" id="bw-coupons">
-                <div class="bw-date-tag">27.11 — 30.11 // huge sale</div>
-                <div class="bw-coupons-grid">
-                    <div class="bw-coupon-card">
-                        <div class="bw-item-info">
-                            <span class="bw-item-name">OVERSEEING BEANIE</span>
-                            <span class="bw-item-discount">-20%</span>
-                        </div>
-                        <div class="bw-code-action">
-                            <button type="button" class="bw-code-btn" data-code="B3ANI3BW">B3ANI3BW</button>
-                            <span class="bw-copy-hint">click to copy</span>
-                        </div>
-                    </div>
-                    <div class="bw-coupon-card">
-                        <div class="bw-item-info">
-                            <span class="bw-item-name">PUNKSTAR TEE</span>
-                            <span class="bw-item-discount">-40%</span>
-                        </div>
-                        <div class="bw-code-action">
-                            <button type="button" class="bw-code-btn" data-code="T33BF">T33BF</button>
-                            <span class="bw-copy-hint">click to copy</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="bw-limit-note">* limited quantity of discount codes</div>
+            <!-- ŚWIĄTECZNY KOD RABATOWY XMAS20 -->
+            <div class="promo-showcase">
+                <button type="button" class="promo-pill" id="promo-copy-btn" data-code="XMAS20" aria-label="Copy promo code XMAS20">
+                    <span class="promo-code-text">XMAS20</span>
+                    <span class="promo-divider"></span>
+                    <span class="promo-badge">-20%</span>
+                </button>
+
+                <span class="promo-hint" id="promo-hint">click to copy code</span>
+                <div class="shipping-note" id="shipping-note">orders placed before 15:00 ship same day</div>
             </div>
         </div>
     </div>
 
-    <!-- KONTENER CTA Z TRZEMA CZERWONYMI KROPKAMI (PO LEWEJ, W ŚRODKU I PO PRAWEJ) -->
+    <!-- KONTENER CTA Z TRZEMA CZERWONYMI KROPKAMI -->
     <div class="cta-container">
         <span class="cta-separator">&bull;</span>
         <a href="updated1.html" class="cta-link cta-anim-link" id="link-vessels">explore vessels</a>
@@ -701,7 +555,6 @@
         <a href="beanie.html" class="cta-link cta-anim-link" id="link-accessories">check accessories</a>
         <span class="cta-separator">&bull;</span>
     </div>
-    <div class="cta-lock-status" id="cta-lock-status">unlocks 27.11 // 00:00</div>
 
     <a href="about.html" class="subtle-link link-left">about...</a>
     <a href="terms.html" class="subtle-link link-right">terms & privacy</a>
@@ -717,16 +570,7 @@
     </div>
 
     <script>
-        // Daty dla Black Week (czas polski CET: +01:00)
-        // Start Black Week: 27 listopada 2026, 00:00:00
-        // Koniec 30 listopada 2026 -> 1 grudnia 2026, 00:00:00
-        const bwStartDate = new Date("2026-11-27T00:00:00+01:00").getTime();
-        const bwEndDate   = new Date("2026-12-01T00:00:00+01:00").getTime();
-
         const dripsContainer = document.getElementById("paint-drips-container");
-        let intervalId;
-        let currentPhase = null;
-        let lockToastTimeout = null;
 
         function createDripGroup() {
             const group = document.createElement("div");
@@ -764,122 +608,14 @@
             setTimeout(spawnLoop, (3 + Math.random() * 2) * 1000);
         }
 
-        function setSubdirectoriesLocked(locked) {
-            const vesselsLink = document.getElementById('link-vessels');
-            const accessoriesLink = document.getElementById('link-accessories');
-            const lockStatus = document.getElementById('cta-lock-status');
+        // Kopiowanie kodu XMAS20 jednym kliknięciem
+        const promoBtn = document.getElementById('promo-copy-btn');
+        const promoHint = document.getElementById('promo-hint');
+        let copyResetTimeout = null;
 
-            [vesselsLink, accessoriesLink].forEach(el => {
-                if (!el) return;
-                if (locked) {
-                    el.classList.add('cta-locked');
-                    el.setAttribute('aria-disabled', 'true');
-                } else {
-                    el.classList.remove('cta-locked', 'shake');
-                    el.removeAttribute('aria-disabled');
-                }
-            });
-
-            if (lockStatus) {
-                if (locked) {
-                    lockStatus.classList.add('visible');
-                } else {
-                    lockStatus.classList.remove('visible');
-                }
-            }
-        }
-
-        function applyPagePhase(phase) {
-            if (currentPhase === phase) return;
-            currentPhase = phase;
-
-            const mainHeading = document.getElementById('main-heading');
-            const subHeading = document.getElementById('sub-heading');
-            const countdownEl = document.getElementById('countdown');
-            const couponsEl = document.getElementById('bw-coupons');
-            const originalContent = document.getElementById('content-to-center');
-
-            if (phase === 'PRE_BW') {
-                // Faza 1: Odliczanie do 27 listopada + mruganie plakatu + blokada podkatalogów
-                document.body.classList.add('bw-countdown-active');
-                setSubdirectoriesLocked(true);
-
-                if (originalContent) originalContent.style.transform = "translateY(0)";
-                if (mainHeading) {
-                    mainHeading.innerHTML = "<span>black week</span><span>is coming...</span>";
-                    mainHeading.style.textTransform = "lowercase";
-                }
-                if (subHeading) subHeading.textContent = "be part of it.";
-                if (countdownEl) countdownEl.style.display = "flex";
-                if (couponsEl) couponsEl.style.display = "none";
-
-            } else if (phase === 'BW_LIVE') {
-                // Faza 2: 27–30 listopada — odblokowanie podkatalogów + estetyczne kupony
-                document.body.classList.remove('bw-countdown-active');
-                setSubdirectoriesLocked(false);
-
-                if (originalContent) originalContent.style.transform = "translateY(0)";
-                if (mainHeading) {
-                    mainHeading.innerHTML = "<span>black week is live</span>";
-                    mainHeading.style.textTransform = "lowercase";
-                }
-                if (subHeading) subHeading.textContent = "be part of it.";
-                if (countdownEl) countdownEl.style.display = "none";
-                if (couponsEl) couponsEl.style.display = "flex";
-
-            } else {
-                // Faza 3: Po 30 listopada — powrót do pierwotnego stanu strony
-                document.body.classList.remove('bw-countdown-active');
-                setSubdirectoriesLocked(false);
-
-                if (countdownEl) countdownEl.style.display = "none";
-                if (couponsEl) couponsEl.style.display = "none";
-                if (originalContent) {
-                    originalContent.style.transition = "transform 0.5s ease-in-out";
-                    originalContent.style.transform = "translateY(-15px)";
-                }
-                if (mainHeading) {
-                    mainHeading.innerHTML = "<span>VESSEL 3 is now live</span>";
-                    mainHeading.style.textTransform = "none";
-                }
-                if (subHeading) subHeading.textContent = "be part of it.";
-
-                if (intervalId) clearInterval(intervalId);
-            }
-
-            if (typeof window.reapply3ultLang === 'function') {
-                window.reapply3ultLang();
-            }
-        }
-
-        function updateStateAndCountdown() {
-            const now = new Date().getTime();
-
-            if (now < bwStartDate) {
-                applyPagePhase('PRE_BW');
-                const distance = bwStartDate - now;
-                const formatTime = (time) => time < 10 ? "0" + time : time;
-                const countdownEl = document.getElementById("countdown");
-
-                if (countdownEl) {
-                    countdownEl.innerHTML = 
-                        "<div><span class='countdown-number'>" + formatTime(Math.floor(distance / (1000 * 60 * 60 * 24))) + "</span><span class='countdown-label'>days</span></div>" + 
-                        "<div><span class='countdown-number'>" + formatTime(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))) + "</span><span class='countdown-label'>hours</span></div>" + 
-                        "<div><span class='countdown-number'>" + formatTime(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))) + "</span><span class='countdown-label'>mins</span></div>" + 
-                        "<div><span class='countdown-number'>" + formatTime(Math.floor((distance % (1000 * 60)) / 1000)) + "</span><span class='countdown-label'>secs</span></div>";
-                }
-            } else if (now < bwEndDate) {
-                applyPagePhase('BW_LIVE');
-            } else {
-                applyPagePhase('POST_BW');
-            }
-        }
-
-        // Kopiowanie kodów rabatowych jednym kliknięciem
-        document.querySelectorAll('.bw-code-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
+        if (promoBtn) {
+            promoBtn.addEventListener('click', function() {
                 const code = this.getAttribute('data-code');
-                const hint = this.parentElement.querySelector('.bw-copy-hint');
                 const isPl = localStorage.getItem('3ult_lang') === 'pl';
 
                 if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -893,36 +629,28 @@
                     document.body.removeChild(tempInput);
                 }
 
-                if (hint) {
-                    hint.textContent = isPl ? 'skopiowano!' : 'copied!';
-                    hint.classList.add('copied');
-                    setTimeout(() => {
-                        const stillPl = localStorage.getItem('3ult_lang') === 'pl';
-                        hint.textContent = stillPl ? 'kliknij, aby skopiować' : 'click to copy';
-                        hint.classList.remove('copied');
-                    }, 1800);
+                this.classList.add('copied');
+                if (promoHint) {
+                    promoHint.textContent = isPl ? 'skopiowano XMAS20!' : 'copied XMAS20!';
+                    promoHint.classList.add('copied');
                 }
-            });
-        });
 
-        // Smooth morph-out przy kliknięciu w linki CTA + blokada podczas odliczania do Black Week
+                clearTimeout(copyResetTimeout);
+                copyResetTimeout = setTimeout(() => {
+                    const stillPl = localStorage.getItem('3ult_lang') === 'pl';
+                    this.classList.remove('copied');
+                    if (promoHint) {
+                        promoHint.textContent = stillPl ? 'kliknij, aby skopiować kod' : 'click to copy code';
+                        promoHint.classList.remove('copied');
+                    }
+                }, 2000);
+            });
+        }
+
+        // Smooth morph-out przy kliknięciu w linki CTA
         document.querySelectorAll('.cta-anim-link, .subtle-link').forEach(btn => {
             btn.addEventListener('click', function(e) {
                 e.preventDefault();
-
-                if (this.classList.contains('cta-locked')) {
-                    this.classList.remove('shake');
-                    void this.offsetWidth;
-                    this.classList.add('shake');
-
-                    const lockStatus = document.getElementById('cta-lock-status');
-                    if (lockStatus) {
-                        lockStatus.classList.add('visible');
-                        clearTimeout(lockToastTimeout);
-                    }
-                    return;
-                }
-
                 const targetUrl = this.href;
                 this.classList.add('touch-active');
                 document.body.classList.add('is-leaving');
@@ -933,15 +661,10 @@
             });
         });
 
-        // Reset stanu po cofnięciu strony w przeglądarce (np. gest powrotu na telefonie)
+        // Reset stanu po cofnięciu strony w przeglądarce
         window.addEventListener('pageshow', () => {
             document.body.classList.remove('is-leaving');
             document.querySelectorAll('.touch-active').forEach(el => el.classList.remove('touch-active'));
-        });
-
-        window.addEventListener('DOMContentLoaded', () => {
-            updateStateAndCountdown(); 
-            intervalId = setInterval(updateStateAndCountdown, 1000);
         });
 
         window.addEventListener('load', () => {
@@ -1097,33 +820,16 @@
         const plLabel = document.getElementById('lang-pl');
 
         const dict = [
-            { en: "About...", pl: "O nas..." },
-            { en: "I have been working on graphics since 2018. Over the years, I have been quietly gaining experience, testing various printing houses and different materials to see what truly holds up. It was a long process of trial and error, but it allowed me to understand exactly what I want to represent.", pl: "Zajmuję się grafiką od 2018 roku. Przez te lata po cichu zdobywałem doświadczenie, testując różne drukarnie i materiały, by sprawdzić, co naprawdę się sprawdza. Był to długi proces prób i błędów, ale pozwolił mi zrozumieć, co dokładnie chcę reprezentować." },
-            { en: "Now, I am taking 3ULT seriously. I am dedicating all my free time to this project because it is where I find my true fulfillment. This brand exists as a way to express myself and to draw attention to dark, detailed graphics that are the result of hours of refinement.", pl: "Teraz traktuję 3ULT poważnie. Poświęcam temu projektowi cały mój wolny czas, ponieważ to tutaj znajduję prawdziwe spełnienie. Ta marka istnieje jako sposób na wyrażenie siebie i zwrócenie uwagi na mroczne, szczegółowe grafiki, które są wynikiem godzin dopracowywania." },
-            { en: "The logo—three dots placed side by side—is a symbol that has followed me throughout my life. To me, the number three represents balance. This detail is integrated into everything I do: from the hand-sewn tags on every garment to the subtle elements woven into the graphics themselves.", pl: "Logo — trzy kropki umieszczone obok siebie — to symbol, który towarzyszy mi przez całe życie. Dla mnie liczba trzy oznacza równowagę. Ten szczegół jest wpleciony we wszystko, co robię: od ręcznie przyszywanych metek na każdym ubraniu, po subtelne elementy ukryte w samych grafikach." },
-            { en: "THANK YOU FOR BEING PART OF IT — 3ULT", pl: "DZIĘKUJĘ, ŻE JESTEŚ CZĘŚCIĄ TEGO — 3ULT" },
-            { en: "[ socials ]", pl: "[ społeczności ]" },
-            { en: "[ go back ]", pl: "[ powrót ]" },
             { en: "about...", pl: "o nas..." },
             { en: "terms & privacy", pl: "regulamin" },
-            { en: "* website in development", pl: "* strona w budowie" },
-            { en: "is coming...", pl: "nadchodzi..." },
-            { en: "vessel 3", pl: "vessel 3" },
-            { en: "black week", pl: "black week" },
-            { en: "black week is live", pl: "black week trwa" },
             { en: "be part of it.", pl: "badz czescia tego." },
-            { en: "VESSEL 3 is now live", pl: "VESSEL 3 jest juz dostepny" },
-            { en: "days", pl: "dni" },
-            { en: "hours", pl: "godz" },
-            { en: "mins", pl: "min" },
-            { en: "secs", pl: "sek" },
+            { en: "christmas sale is now live", pl: "christmas sale juz trwa" },
             { en: "3ULT /// 2026", pl: "3ULT /// 2026" },
             { en: "explore vessels", pl: "odkryj vessels" },
             { en: "check accessories", pl: "sprawdz akcesoria" },
-            { en: "unlocks 27.11 // 00:00", pl: "odblokowanie 27.11 // 00:00" },
-            { en: "click to copy", pl: "kliknij, aby skopiować" },
-            { en: "copied!", pl: "skopiowano!" },
-            { en: "* limited quantity of discount codes", pl: "* ilość kodów rabatowych jest ograniczona" }
+            { en: "click to copy code", pl: "kliknij, aby skopiować kod" },
+            { en: "copied XMAS20!", pl: "skopiowano XMAS20!" },
+            { en: "orders placed before 15:00 ship same day", pl: "zamówienia złożone do 15:00 wysyłamy tego samego dnia" }
         ];
 
         function translateNode(node, lang) {
