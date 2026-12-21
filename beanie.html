@@ -610,14 +610,17 @@
 
         /* --- INFORMACJA O CZASIE DOSTAWY --- */
         .delivery-note {
+            max-width: 42ch;
+            line-height: 1.5;
+            text-wrap: balance;
             display: inline-flex;
             align-items: center;
             gap: 8px;
             margin-top: 12px;
-            font-size: 10.5px;
-            letter-spacing: 1.6px;
+            font-size: 13px;
+            letter-spacing: 0.4px;
             text-transform: lowercase;
-            color: #666;
+            color: var(--accent-color);
             user-select: none;
         }
 
@@ -881,7 +884,7 @@
                 <!-- INFORMACJA O DOSTAWIE -->
                 <div class="delivery-note">
                     <span class="delivery-dot"></span>
-                    <span>delivery: 1-3 business days</span>
+                    <span id="holiday-shipping">Orders placed from 22 to 31 December will ship after 3 January.</span>
                 </div>
             </div>
 
@@ -1097,7 +1100,12 @@
         document.body.insertAdjacentHTML('beforeend', toggleHTML);
         const checkbox = document.getElementById('lang-checkbox'), enLabel = document.getElementById('lang-en'), plLabel = document.getElementById('lang-pl');
         
-        const dict = [
+        const shippingNotice = document.getElementById('holiday-shipping');
+    if (Date.now() >= Date.parse('2027-01-04T00:00:00+01:00')) {
+        shippingNotice.textContent = "delivery: 1-3 business days";
+    }
+    const dict = [
+        { en: "Orders placed from 22 to 31 December will ship after 3 January.", pl: "Zamówienia złożone od 22 do 31 grudnia wyślemy po 3 stycznia." },
             { en: "[ buy overseeing beanie ]", pl: "[ kup overseeing beanie ]" },
             { en: "[ < back ]", pl: "[ < powrót ]" },
             { 

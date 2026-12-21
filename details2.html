@@ -67,7 +67,8 @@
         .desc-label { font-weight: 700; text-transform: uppercase; font-size: 12px; display: inline-block; width: 75px; flex-shrink: 0; }
         .desc-content { flex: 1; }
 
-        .action-buttons { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5vh; margin-bottom: 3vh; width: 100%; }
+        .shipping-note { max-width: 400px; color: var(--accent-color); font-size: 13px; font-weight: 600; line-height: 1.5; text-wrap: balance; }
+    .action-buttons { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5vh; margin-bottom: 3vh; width: 100%; }
         .action-btn { background: none; border: none; color: #000000; font-family: 'UnifrakturCook', cursive; font-size: 22px; letter-spacing: 2px; text-transform: lowercase; cursor: pointer; padding: 0; transition: color 0.3s ease, text-shadow 0.3s ease; white-space: nowrap; }
         .action-btn:hover, .action-btn.active-shadow { color: var(--accent-color); text-shadow: 0 0 10px var(--accent-shadow); }
 
@@ -143,7 +144,8 @@
             .collapsible-wrapper { max-width: 90vw; }
             .product-description { max-width: 90vw; font-size: 13px; text-align: left; }
             .desc-label { width: 65px; }
-            .action-buttons { align-items: center; }
+            .shipping-note { text-align: center; }
+        .action-buttons { align-items: center; }
             .subtle-link { display: none; }
 
             .nav-arrow { font-size: 18px; padding: 10px; }
@@ -194,6 +196,7 @@
                 <button class="action-btn toggle-description">hide description</button>
                 <button class="action-btn toggle-sizechart">show sizechart</button>
                 <button class="action-btn toggle-availability">Buy / check size availability</button>
+                <div class="shipping-note" id="holiday-shipping">Orders placed from 22 to 31 December will ship after 3 January.</div>
             </div>
             <div class="collapsible-wrapper sizechart-wrapper">
                 <img src="2sch.png" alt="Size Chart" class="size-chart-image">
@@ -315,7 +318,12 @@
         const toggleHTML = `<div id="lang-toggle-wrapper"><span id="lang-en" class="active">en</span><label class="lang-switch"><input type="checkbox" id="lang-checkbox"><span class="lang-slider"></span></label><span id="lang-pl">pl</span></div>`;
         document.body.insertAdjacentHTML('beforeend', toggleHTML);
         const checkbox = document.getElementById('lang-checkbox'), enLabel = document.getElementById('lang-en'), plLabel = document.getElementById('lang-pl');
-        const dict = [ { en: "Fabric:", pl: "Mater.:" }, { en: "100% premium heavyweight cotton.", pl: "100% bawełna premium o wysokiej gramaturze." }, { en: "100% premium cotton.", pl: "100% bawełna premium." }, { en: "Weight:", pl: "Gram.:" }, { en: "240 GSM for a structured, substantial drape.", pl: "240 g/m² zapewniające strukturalne i solidne układanie się materiału." }, { en: "200 GSM - high quality, fluid drape fabric.", pl: "200 g/m² - wysokiej jakości, lejący się materiał." }, { en: "Finish:", pl: "Wykoń.:" }, { en: "High-definition graphics realized via industry-leading DTG technology.", pl: "Grafiki w wysokiej rozdzielczości zrealizowane przy użyciu technologii DTG." }, { en: "Screen-printed graphic using specially formulated ink that retains its color for a long time.", pl: "Grafika wykonana sitodrukiem przy użyciu dedykowanej farby, zachowującej długo swój kolor." }, { en: "Fit:", pl: "Krój:" }, { en: "Boxy cut with dropped shoulders.", pl: "Pudełkowy krój z obniżoną linią ramion." }, { en: "Ultra Boxy cut with dropped shoulders.", pl: "Krój Ultra Boxy z obniżoną linią ramion." }, { en: "Details:", pl: "Detale:" }, { en: "Individually hand-painted and sewn-in labels, paired with DTF printed care tags.", pl: "Indywidualnie ręcznie malowane i wszywane metki, w połączeniu z drukowanymi w technologii DTF metkami pielęgnacyjnymi." }, { en: "Individually hand-painted and sewn-in labels, paired with iconic DTF printed care tags and distressed material.", pl: "Indywidualnie ręcznie malowane i wszywane metki, kultowe metki pielęgnacyjne DTF i postarzany materiał." }, { en: "hide description", pl: "ukryj opis" }, { en: "show description", pl: "pokaz opis" }, { en: "show sizechart", pl: "pokaz tabele rozmiarow" }, { en: "hide sizechart", pl: "ukryj tabele rozmiarow" }, { en: "Buy / check size availability", pl: "Kup / sprawdz dostepnosc rozmiarow" }, { en: "hide size availability", pl: "ukryj dostepnosc rozmiarow" }, { en: "[ return ]", pl: "[ powrót ]" }, { en: "[ sold out ]", pl: "[ wyprzedane ]" }, { en: "[ be patient... ]", pl: "[ bądź cierpliwy... ]" }, { en: "[ buy ]", pl: "[ kup ]" }, { en: "about...", pl: "o nas..." }, { en: "terms & privacy", pl: "regulamin" } ];
+        const shippingNotice = document.getElementById('holiday-shipping');
+    if (Date.now() >= Date.parse('2027-01-04T00:00:00+01:00')) {
+        shippingNotice.remove();
+    }
+    const dict = [
+        { en: "Orders placed from 22 to 31 December will ship after 3 January.", pl: "Zamówienia złożone od 22 do 31 grudnia wyślemy po 3 stycznia." }, { en: "Fabric:", pl: "Mater.:" }, { en: "100% premium heavyweight cotton.", pl: "100% bawełna premium o wysokiej gramaturze." }, { en: "100% premium cotton.", pl: "100% bawełna premium." }, { en: "Weight:", pl: "Gram.:" }, { en: "240 GSM for a structured, substantial drape.", pl: "240 g/m² zapewniające strukturalne i solidne układanie się materiału." }, { en: "200 GSM - high quality, fluid drape fabric.", pl: "200 g/m² - wysokiej jakości, lejący się materiał." }, { en: "Finish:", pl: "Wykoń.:" }, { en: "High-definition graphics realized via industry-leading DTG technology.", pl: "Grafiki w wysokiej rozdzielczości zrealizowane przy użyciu technologii DTG." }, { en: "Screen-printed graphic using specially formulated ink that retains its color for a long time.", pl: "Grafika wykonana sitodrukiem przy użyciu dedykowanej farby, zachowującej długo swój kolor." }, { en: "Fit:", pl: "Krój:" }, { en: "Boxy cut with dropped shoulders.", pl: "Pudełkowy krój z obniżoną linią ramion." }, { en: "Ultra Boxy cut with dropped shoulders.", pl: "Krój Ultra Boxy z obniżoną linią ramion." }, { en: "Details:", pl: "Detale:" }, { en: "Individually hand-painted and sewn-in labels, paired with DTF printed care tags.", pl: "Indywidualnie ręcznie malowane i wszywane metki, w połączeniu z drukowanymi w technologii DTF metkami pielęgnacyjnymi." }, { en: "Individually hand-painted and sewn-in labels, paired with iconic DTF printed care tags and distressed material.", pl: "Indywidualnie ręcznie malowane i wszywane metki, kultowe metki pielęgnacyjne DTF i postarzany materiał." }, { en: "hide description", pl: "ukryj opis" }, { en: "show description", pl: "pokaz opis" }, { en: "show sizechart", pl: "pokaz tabele rozmiarow" }, { en: "hide sizechart", pl: "ukryj tabele rozmiarow" }, { en: "Buy / check size availability", pl: "Kup / sprawdz dostepnosc rozmiarow" }, { en: "hide size availability", pl: "ukryj dostepnosc rozmiarow" }, { en: "[ return ]", pl: "[ powrót ]" }, { en: "[ sold out ]", pl: "[ wyprzedane ]" }, { en: "[ be patient... ]", pl: "[ bądź cierpliwy... ]" }, { en: "[ buy ]", pl: "[ kup ]" }, { en: "about...", pl: "o nas..." }, { en: "terms & privacy", pl: "regulamin" } ];
         function translateNode(node, lang) {
             if (node.nodeType === 3) {
                 let text = node.nodeValue.trim();
